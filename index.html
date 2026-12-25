@@ -10,14 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #EEEDF5;   /* cool lilac-grey page */
-      --ink: #1E1B3A;     /* deep indigo text */
-      --muted: #5A5677;   /* secondary text */
-      --cobalt: #2F4BFF;  /* links and the build line */
+      --paper: #FCE4EF;   /* soft pink page */
+      --ink: #3A1230;     /* deep plum text */
+      --muted: #6E4A62;   /* secondary text */
+      --cobalt: #C2185B;  /* raspberry: links and the build line */
       --marigold: #F2B705;/* "now": the current step */
-      --rule: #CFCCE0;    /* quiet dividers */
-    --done: #A9A5C2;    /* finished steps: line and dot */
-    --done-text: #6E6A8A;/* finished steps: dates */
+      --rule: #F0C3D7;    /* quiet dividers */
+      --done: #CFA9BC;    /* finished steps: line and dot */
+      --done-text: #7E5A6E;/* finished steps: dates */
 
       --display: "Bricolage Grotesque", system-ui, sans-serif;
       --body: "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -135,7 +135,27 @@
 
     .next { list-style: none; margin: 0; padding: 0; }
     .next li { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
-    .next li:first-child { padding-top: 0; }
+    .next li:first-child { padding-top: 0.9rem; }
+
+    /* Same dot language as the build log: gray = done, yellow = now, hollow = later */
+    .next li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .next li::before {
+      content: "";
+      flex: none;
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      border: 2px solid var(--cobalt);
+      transform: translateY(0.05rem);
+    }
+    .next li.done { color: var(--muted); }
+    .next li.done::before { background: var(--done); border-color: var(--done); }
+    .next li.now { font-weight: 700; }
+    .next li.now::before { background: var(--marigold); border-color: var(--ink); }
 
     footer {
       margin-top: clamp(4rem, 8vw, 6rem);
@@ -186,8 +206,8 @@
       <aside aria-labelledby="next-title">
         <h2 id="next-title">Making next</h2>
         <ul class="next">
-          <li>Publish this page at a real link</li>
-          <li>Install and test a Claude skill</li>
+          <li class="done">Publish this page at a real link</li>
+          <li class="now">Install and test a Claude skill</li>
           <li>Build web pages for clients</li>
           <li>Automate short faceless videos</li>
         </ul>
