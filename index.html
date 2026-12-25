@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZiaLaine: learning to build with AI</title>
+  <meta name="description" content="ZiaLaine's build log: learning GitHub, Claude Code and AI automation, one mission at a time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #EEEDF5;   /* cool lilac-grey page */
+      --ink: #1E1B3A;     /* deep indigo text */
+      --muted: #5A5677;   /* secondary text */
+      --cobalt: #2F4BFF;  /* links and the build line */
+      --marigold: #F2B705;/* "now": the current step */
+      --rule: #CFCCE0;    /* quiet dividers */
+
+      --display: "Bricolage Grotesque", system-ui, sans-serif;
+      --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+      --measure: 34rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: var(--paper); color: var(--ink); }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      font-size: 1.125rem;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cobalt); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; border-radius: 2px; }
+
+    .page {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* Hero: the name is the design */
+    .hero { padding-block: clamp(2rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4.5rem); }
+
+    .wordmark {
+      position: relative;
+      display: inline-block;
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: clamp(4.5rem, 19vw, 15rem);
+      line-height: 0.82;
+      letter-spacing: -0.055em;
+      font-variation-settings: "opsz" 96;
+    }
+
+    /* A marigold progress bar that draws once: "under construction, on purpose" */
+    .wordmark::after {
+      content: "";
+      position: absolute;
+      left: 0.04em;
+      bottom: -0.12em;
+      height: 0.09em;
+      width: 62%;
+      background: var(--marigold);
+      transform-origin: left;
+      animation: build 1.6s cubic-bezier(.2,.7,.2,1) 0.3s both;
+    }
+    @keyframes build { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .lede {
+      max-width: var(--measure);
+      margin: 2.75rem 0 0;
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      line-height: 1.4;
+    }
+    .lede span { color: var(--muted); }
+
+    /* Two-column body on wide screens: log on the left, plans on the right */
+    .body {
+      display: grid;
+      gap: clamp(3rem, 6vw, 5rem);
+      border-top: 2px solid var(--ink);
+      padding-top: 2.5rem;
+    }
+    @media (min-width: 52rem) {
+      .body { grid-template-columns: 1.6fr 1fr; }
+    }
+
+    h2 {
+      margin: 0 0 1.5rem;
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      font-variation-settings: "opsz" 32;
+    }
+
+    /* Build log: a real sequence, so a line connects the steps */
+    .log { list-style: none; margin: 0; padding: 0; max-width: var(--measure); }
+    .log li {
+      position: relative;
+      padding: 0 0 2rem 2rem;
+      border-left: 2px solid var(--cobalt);
+      margin-left: 0.45rem;
+    }
+    .log li:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .log li::before {
+      content: "";
+      position: absolute;
+      left: -0.5rem;
+      top: 0.35rem;
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--cobalt);
+    }
+    .log li.now::before { background: var(--marigold); border-color: var(--ink); }
+    .log time { display: block; font-size: 0.9rem; color: var(--muted); }
+    .log strong { display: block; font-size: 1.15rem; margin: 0.1rem 0 0.25rem; }
+    .log p { margin: 0; }
+
+    .next { list-style: none; margin: 0; padding: 0; }
+    .next li { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+    .next li:first-child { padding-top: 0; }
+
+    footer {
+      margin-top: clamp(4rem, 8vw, 6rem);
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
+      justify-content: space-between;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wordmark::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1 class="wordmark">ZiaLaine</h1>
+      <p class="lede">I'm learning to build web pages and AI automations with Claude, in public. <span>This page is my build log, and it grows with every mission.</span></p>
+    </header>
+
+    <main class="body">
+      <section aria-labelledby="log-title">
+        <h2 id="log-title">Build log</h2>
+        <ol class="log">
+          <li>
+            <time datetime="2026-12-25">25 December 2026</time>
+            <strong>Read my first GitHub repo</strong>
+            <p>Found a Claude skill, read its SKILL.md and learned that a skill is just written instructions.</p>
+          </li>
+          <li class="now">
+            <time datetime="2026-12-25">25 December 2026</time>
+            <strong>Put this page on GitHub</strong>
+            <p>My first repository and my first commit. Next: making it live.</p>
+          </li>
+        </ol>
+      </section>
+
+      <aside aria-labelledby="next-title">
+        <h2 id="next-title">Making next</h2>
+        <ul class="next">
+          <li>Publish this page at a real link</li>
+          <li>Install and test a Claude skill</li>
+          <li>Build web pages for clients</li>
+          <li>Automate short faceless videos</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Built with Claude Code. Every version is saved on GitHub.</span>
+      <a href="https://github.com/ZiaLaine">Find me on GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
