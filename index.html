@@ -16,6 +16,8 @@
       --cobalt: #2F4BFF;  /* links and the build line */
       --marigold: #F2B705;/* "now": the current step */
       --rule: #CFCCE0;    /* quiet dividers */
+    --done: #A9A5C2;    /* finished steps: line and dot */
+    --done-text: #6E6A8A;/* finished steps: dates */
 
       --display: "Bricolage Grotesque", system-ui, sans-serif;
       --body: "Atkinson Hyperlegible", system-ui, sans-serif;
@@ -122,6 +124,11 @@
       border: 2px solid var(--cobalt);
     }
     .log li.now::before { background: var(--marigold); border-color: var(--ink); }
+
+    /* Finished steps fade to gray so the current one stands out */
+    .log li.done { color: var(--muted); border-left-color: var(--done); }
+    .log li.done::before { background: var(--done); border-color: var(--done); }
+    .log li.done time { color: var(--done-text); }
     .log time { display: block; font-size: 0.9rem; color: var(--muted); }
     .log strong { display: block; font-size: 1.15rem; margin: 0.1rem 0 0.25rem; }
     .log p { margin: 0; }
@@ -158,15 +165,20 @@
       <section aria-labelledby="log-title">
         <h2 id="log-title">Build log</h2>
         <ol class="log">
-          <li>
+          <li class="done">
             <time datetime="2026-12-25">25 December 2026</time>
             <strong>Read my first GitHub repo</strong>
             <p>Found a Claude skill, read its SKILL.md and learned that a skill is just written instructions.</p>
           </li>
-          <li class="now">
+          <li class="done">
             <time datetime="2026-12-25">25 December 2026</time>
             <strong>Put this page on GitHub</strong>
             <p>My first repository and my first commit. Next: making it live.</p>
+          </li>
+          <li class="now">
+            <time datetime="2026-12-25">25 December 2026</time>
+            <strong>My page is live</strong>
+            <p>Published with GitHub Pages at zialaine.github.io. Anyone can open it now.</p>
           </li>
         </ol>
       </section>
